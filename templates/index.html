@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Language Translator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Real-time Sign Language Translator</h1>
+            <p>Hold hand signs for 2 seconds to add to your sentence</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="video-container">
+                <img id="video-feed" class="video-feed" src="{{ url_for('video_feed') }}" alt="Video Feed">
+                <div class="video-overlay"></div>
+                <div id="loading" class="loading"></div>
+            </div>
+
+            <div class="sentence-display" id="sentence-display">Your translated text will appear here...</div>
+
+            <div class="control-buttons">
+                <button id="clear-button" class="btn btn-clear" onclick="resetSentence()">
+                    <i class="fas fa-trash-alt"></i> Clear Sentence
+                </button>
+                <button id="speak-button" class="btn btn-speak" onclick="speakSentence()">
+                    <i class="fas fa-volume-up"></i> Speak Sentence
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>American Sign Language Alphabet</h3>
+            <div class="alphabet-guide">
+                <div class="alphabet-item">A
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/A.jpg') }}" alt="A Sign Language">
+                </div>
+                <div class="alphabet-item">B
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/B.jpg') }}" alt="B Sign Language">
+                </div>
+                <div class="alphabet-item">C
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/C.jpg') }}" alt="C Sign Language">
+                </div>
+                <div class="alphabet-item">D
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/D.jpg') }}" alt="D Sign Language">
+                </div>
+                <div class="alphabet-item">E
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/E.jpg') }}" alt="E Sign Language">
+                </div>
+                <div class="alphabet-item">F
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/F.jpg') }}" alt="F Sign Language">
+                </div>
+                <div class="alphabet-item">G
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/G.jpg') }}" alt="G Sign Language">
+                </div>
+                <div class="alphabet-item">H
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/H.jpg') }}" alt="H Sign Language">
+                </div>
+                <div class="alphabet-item">I
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/I.jpg') }}" alt="I Sign Language">
+                </div>
+                <div class="alphabet-item">J
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/J.jpg') }}" alt="J Sign Language">
+                </div>
+                <div class="alphabet-item">K
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/K.jpg') }}" alt="K Sign Language">
+                </div>
+                <div class="alphabet-item">L
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/L.jpg') }}" alt="L Sign Language">
+                </div>
+                <div class="alphabet-item">M
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/M.jpg') }}" alt="M Sign Language">
+                </div>
+                <div class="alphabet-item">N
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/N.jpg') }}" alt="N Sign Language">
+                </div>
+                <div class="alphabet-item">O
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/O.jpg') }}" alt="O Sign Language">
+                </div>
+                <div class="alphabet-item">P
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/P.jpg') }}" alt="P Sign Language">
+                </div>
+                <div class="alphabet-item">Q
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/Q.jpg') }}" alt="Q Sign Language">
+                </div>
+                <div class="alphabet-item">R
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/R.jpg') }}" alt="R Sign Language">
+                </div>
+                <div class="alphabet-item">S
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/S.jpg') }}" alt="S Sign Language">
+                </div>
+                <div class="alphabet-item">T
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/T.jpg') }}" alt="T Sign Language">
+                </div>
+                <div class="alphabet-item">U
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/U.jpg') }}" alt="U Sign Language">
+                </div>
+                <div class="alphabet-item">V
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/V.jpg') }}" alt="V Sign Language">
+                </div>
+                <div class="alphabet-item">W
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/W.jpg') }}" alt="W Sign Language">
+                </div>
+                <div class="alphabet-item">X
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/X.jpg') }}" alt="X Sign Language">
+                </div>
+                <div class="alphabet-item">Y
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/Y.jpg') }}" alt="Y Sign Language">
+                </div>
+                <div class="alphabet-item">Z
+                    <img class="hover-sign" src="{{ url_for('static', filename='Sign/Z.jpg') }}" alt="Z Sign Language">
+                </div>
+            </div>
+
+            <h3>Special Commands</h3>
+            <div class="command-guide">
+                <div class="command-item">ADD</div>
+                <div class="command-item">SPACE</div>
+                <div class="command-item">DELETE</div>
+                <div class="command-item">NOTHING</div>
+            </div>
+            
+            <button id="theme-toggle" class="theme-toggle" onclick="toggleDarkMode()">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="container">
+            <p>Sign Language Translator &copy; 2023 | An AI-powered application for real-time sign language translation</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
